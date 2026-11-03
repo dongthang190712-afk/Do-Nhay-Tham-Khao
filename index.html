@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Độ Nhạy FF - Thăng VIP</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f1016;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: #1a1c24;
+            border: 2px solid #ff5722;
+            border-radius: 12px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 20px rgba(255, 87, 34, 0.4);
+        }
+        h2 {
+            text-align: center;
+            color: #ff5722;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .info-box {
+            background: #252833;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+        .info-box span {
+            color: #ffeb3b;
+            font-weight: bold;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            color: #ddd;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            background: #121318;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+        }
+        input:focus {
+            border-color: #ff5722;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #ff5722, #ff9800);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .result-box {
+            display: none;
+            margin-top: 25px;
+            background: #121318;
+            border: 1px dashed #ff5722;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .result-box h3 {
+            color: #4caf50;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🔥 Check Độ Nhạy FF VIP 🔥</h2>
+        
+        <div class="info-box">
+            ID Chủ Phòng (Hung Ara): <span id="my-id">1755440836</span><br>
+            <small style="color: #888;">(Vào game kết bạn hoặc thả like trước nhé!)</small>
+        </div>
+
+        <div class="form-group">
+            <label>Nhập dòng máy điện thoại của bạn:</label>
+            <input type="text" id="phone" placeholder="Ví dụ: iPhone 13, Samsung A52...">
+        </div>
+
+        <div class="form-group">
+            <label>Nhập mã code bất kỳ:</label>
+            <input type="text" id="code" placeholder="Dán mã code vào đây...">
+        </div>
+
+        <button onclick="checkSensitivity()">CHECK ĐỘ NHẠY NGAY</button>
+
+        <div class="result-box" id="result">
+            <h3>🎉 ĐÃ TÍNH TOÁN XONG! 🎉</h3>
+            <div class="stat-item"><span>Nhìn xung quanh:</span> <strong id="r1">...</strong></div>
+            <div class="stat-item"><span>Red Dot Sight:</span> <strong id="r2">...</strong></div>
+            <div class="stat-item"><span>Ống ngắm 2x:</span> <strong id="r3">...</strong></div>
+            <div class="stat-item"><span>Ống ngắm 4x:</span> <strong id="r4">...</strong></div>
+            <div class="stat-item"><span>AWM Sniper:</span> <strong id="r5">...</strong></div>
+            <div class="stat-item"><span>Nhìn quanh (Free Look):</span> <strong id="r6">...</strong></div>
+            <p style="text-align: center; margin-top: 10px; font-size: 12px; color: #ff5722;">*Độ nhạy này chuẩn hay không là do nhân phẩm của bạn nhé! 😂</p>
+        </div>
+    </div>
+
+    <script>
+        function checkSensitivity() {
+            let phone = document.getElementById('phone').value;
+            let code = document.getElementById('code').value;
+
+            if(phone.trim() === "" || code.trim() === "") {
+                alert("Vui lòng nhập đủ dòng máy với mã code đi đã bạn êi!");
+                return;
+            }
+
+            // Tạo số tào lao ngẫu nhiên từ 50 đến 200 cho hài hước
+            document.getElementById('r1').innerText = Math.floor(Math.random() * 150) + 50;
+            document.getElementById('r2').innerText = Math.floor(Math.random() * 150) + 50;
+            document.getElementById('r3').innerText = Math.floor(Math.random() * 150) + 50;
+            document.getElementById('r4').innerText = Math.floor(Math.random() * 150) + 50;
+            document.getElementById('r5').innerText = Math.floor(Math.random() * 150) + 50;
+            document.getElementById('r6').innerText = Math.floor(Math.random() * 150) + 50;
+
+            // Hiển thị khung kết quả lên
+            document.getElementById('result').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
