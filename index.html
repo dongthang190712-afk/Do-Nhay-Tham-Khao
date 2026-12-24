@@ -3,1154 +3,315 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CASIO fx-580VN X - Giả Lập Chuẩn Full Chức Năng</title>
+  <title>Xác minh địa chỉ Email</title>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
-    :root {
-      --case-bg: #1e2024;
-      --case-pattern: #15171a;
-      --case-border: #3a3f47;
-      --brand-color: #ffffff;
-      --model-color: #cbd5e1;
-      --classwiz-color: #38bdf8;
-      --screen-frame: #111316;
-      --lcd-bg: #c6d3c3;
-      --lcd-text: #111812;
-      --sci-key-bg: #262930;
-      --sci-key-text: #f8fafc;
-      --num-key-bg: #e2e8f0;
-      --num-key-text: #0f172a;
-      --del-key-bg: #d97706;
-      --shift-color: #fbbf24;
-      --alpha-color: #fb7185;
-      --dpad-bg: #2b2f38;
-    }
-
-    /* Tùy chọn màu vỏ máy thật của Casio fx-580VN X */
-    body.shell-white {
-      --case-bg: #f1f5f9;
-      --case-pattern: #e2e8f0;
-      --case-border: #cbd5e1;
-      --brand-color: #0f172a;
-      --model-color: #334155;
-      --classwiz-color: #0284c7;
-      --sci-key-bg: #334155;
-      --num-key-bg: #ffffff;
-      --shift-color: #b45309;
-      --alpha-color: #be123c;
-    }
-
-    body.shell-pink {
-      --case-bg: #fce7f3;
-      --case-pattern: #fbcfe8;
-      --case-border: #f9a8d4;
-      --brand-color: #831843;
-      --model-color: #9d174d;
-      --classwiz-color: #db2777;
-      --sci-key-bg: #4c1d3d;
-      --num-key-bg: #fff1f2;
-      --shift-color: #b45309;
-      --alpha-color: #be123c;
-    }
-
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
     body {
-      margin: 0;
       min-height: 100vh;
-      background: #0b0f19;
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      color: #f8fafc;
+      background: #f4f5f7;
+      padding: 16px;
+      color: #333333;
     }
-
-    /* Thanh chọn màu vỏ máy */
-    .shell-picker {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 5px 10px;
-      border-radius: 999px;
-      align-items: center;
-      font-size: 12px;
-    }
-
-    .dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      cursor: pointer;
-    }
-
-    /* Thân máy Casio fx-580VN X chuẩn tỉ lệ thật */
-    .casio-580 {
+    .card {
       width: 100%;
-      max-width: 375px;
-      background-color: var(--case-bg);
-      background-image: radial-gradient(var(--case-pattern) 1px, transparent 1px);
-      background-size: 6px 6px;
-      border: 3px solid var(--case-border);
-      border-radius: 22px 22px 34px 34px;
-      padding: 16px 15px 24px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), inset 0 2px 3px rgba(255, 255, 255, 0.2);
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     }
-
-    /* Phần đầu máy: Logo CASIO + Pin mặt trời + fx-580VN X */
-    .top-brand {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 10px;
-    }
-
-    .brand-left {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .casio-logo {
-      font-family: 'Arial Black', Impact, sans-serif;
-      font-size: 19px;
-      letter-spacing: 1.5px;
-      color: var(--brand-color);
-      line-height: 1;
-    }
-
-    .model-code {
-      font-size: 13px;
-      font-weight: 800;
-      font-style: italic;
-      color: var(--model-color);
-      margin-top: 3px;
-    }
-
-    .brand-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-    }
-
-    .solar-cell {
-      width: 86px;
-      height: 24px;
-      background: #2c1d18;
-      border: 1.5px solid #52525b;
-      border-radius: 3px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.8);
-    }
-
-    .solar-cell div {
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .classwiz-label {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: var(--classwiz-color);
-      margin-top: 3px;
-    }
-
-    /* Khung màn hình LCD độ phân giải cao */
-    .lcd-bezel {
-      background: var(--screen-frame);
-      padding: 8px 9px 10px;
-      border-radius: 10px;
-      border: 1.5px solid #475569;
-      margin-bottom: 12px;
-    }
-
-    .lcd-screen {
-      background: var(--lcd-bg);
-      color: var(--lcd-text);
-      border-radius: 4px;
-      min-height: 108px;
-      padding: 6px 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      font-family: 'Consolas', 'Courier New', monospace;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
-      position: relative;
-    }
-
-    .lcd-status {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      font-weight: 800;
-      border-bottom: 1px solid rgba(17, 24, 18, 0.2);
-      padding-bottom: 2px;
-    }
-
-    .status-tags {
-      display: flex;
-      gap: 4px;
-    }
-
-    .tag {
-      padding: 0 4px;
-      border-radius: 2px;
-      background: rgba(0, 0, 0, 0.1);
-    }
-
-    .tag.s-on {
-      background: #111812;
-      color: #fbbf24;
-    }
-
-    .tag.a-on {
-      background: #111812;
-      color: #fb7185;
-    }
-
-    /* Giao diện tính toán chính */
-    #calcView {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-    }
-
-    .lcd-input {
-      font-size: 16px;
-      font-weight: 700;
-      min-height: 36px;
-      word-break: break-all;
-      margin-top: 4px;
-      line-height: 1.3;
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 15px;
-      background: var(--lcd-text);
-      vertical-align: middle;
-      animation: blink 0.9s infinite;
-    }
-
-    @keyframes blink { 50% { opacity: 0; } }
-
-    .lcd-output {
-      font-size: 21px;
-      font-weight: 900;
-      text-align: right;
-      min-height: 28px;
-      overflow-x: auto;
-    }
-
-    /* Giao diện MENU biểu tượng giống hệt fx-580VN X */
-    #menuView, #eqView, #tableView {
-      display: none;
-      flex-direction: column;
-      font-size: 11px;
-      flex: 1;
-      padding-top: 3px;
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      margin-top: 3px;
-    }
-
-    .menu-item {
-      border: 1px solid rgba(17, 24, 18, 0.35);
-      padding: 3px 4px;
-      border-radius: 3px;
-      cursor: pointer;
-      font-weight: 700;
+    .header {
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e5e5e5;
       text-align: center;
-      background: rgba(255, 255, 255, 0.25);
+      background: #ffffff;
     }
-
-    .menu-item.selected {
-      background: #111812;
-      color: var(--lcd-bg);
-    }
-
-    /* Cụm phím điều hướng trên cùng: SHIFT, ALPHA, D-PAD tròn, MENU, ON */
-    .control-cluster {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.55fr 1fr 1fr;
-      align-items: center;
-      gap: 5px;
+    .header img {
+      height: 56px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
       margin-bottom: 10px;
+      filter: brightness(1.06) contrast(1.08);
     }
-
-    .ctrl-col {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .btn-oval {
+    .header h1 { font-size: 18px; color: #111111; margin-bottom: 4px; }
+    .header p { font-size: 13px; color: #888888; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #333333; }
+    input[type="email"], input[type="text"] {
       width: 100%;
-      height: 24px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: #2c303a;
-      color: #fff;
-      font-size: 9px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 2px 0 #090a0d;
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 14px;
     }
-
-    .btn-oval:active { transform: translateY(1px); }
-    .txt-shift { color: #fbbf24; }
-    .txt-alpha { color: #fb7185; }
-
-    /* Phím điều hướng tròn 4 chiều đặc trưng của ClassWiz */
-    .dpad-ring {
-      width: 74px;
-      height: 64px;
-      background: radial-gradient(circle, #383d47, #1f2229);
-      border-radius: 50%;
-      border: 2px solid #4b5563;
-      position: relative;
-      margin: 0 auto;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
-    }
-
-    .dpad-btn {
-      position: absolute;
-      background: transparent;
-      border: none;
-      color: #cbd5e1;
-      font-size: 10px;
+    input:focus { border-color: #111111; }
+    .otp-input {
+      text-align: center;
+      letter-spacing: 5px;
+      font-size: 18px;
       font-weight: bold;
-      cursor: pointer;
-      padding: 2px 6px;
+      color: #111111;
     }
-
-    .dpad-up { top: 2px; left: 50%; transform: translateX(-50%); }
-    .dpad-down { bottom: 2px; left: 50%; transform: translateX(-50%); }
-    .dpad-left { left: 2px; top: 50%; transform: translateY(-50%); }
-    .dpad-right { right: 2px; top: 50%; transform: translateY(-50%); }
-    .dpad-center {
-      position: absolute;
-      width: 24px;
-      height: 20px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: #181a20;
-      border: 1px solid #475569;
-    }
-
-    /* 4 hàng phím chức năng khoa học (24 phím chuẩn Casio 580VN X) */
-    .sci-section {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 4px 5px;
-      margin-bottom: 10px;
-    }
-
-    .key-unit {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .key-cap-labels {
+    button {
       width: 100%;
-      height: 11px;
-      font-size: 8px;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      padding: 0 1px;
-      line-height: 11px;
-      white-space: nowrap;
-    }
-
-    .s-lbl { color: var(--shift-color); }
-    .a-lbl { color: var(--alpha-color); }
-
-    .btn-sci {
-      width: 100%;
-      height: 25px;
-      background: var(--sci-key-bg);
-      color: var(--sci-key-text);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 5px;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 2px 0 #090b0e;
-      padding: 0;
-    }
-
-    .btn-sci:active, .btn-num:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
-
-    /* 4 hàng phím số chính (20 phím chuẩn Casio 580VN X) */
-    .num-section {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px 6px;
-    }
-
-    .btn-num {
-      width: 100%;
-      height: 34px;
-      background: var(--num-key-bg);
-      color: var(--num-key-text);
-      border: 1px solid rgba(0, 0, 0, 0.25);
-      border-radius: 6px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #0f172a;
-    }
-
-    .btn-orange {
-      background: var(--del-key-bg);
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #dc2626;
       color: #ffffff;
-      font-size: 12px;
-    }
-
-    .btn-op {
-      font-size: 16px;
-    }
-
-    .mini-input {
-      width: 48px;
-      padding: 2px;
-      font-size: 11px;
-      font-weight: bold;
-      border: 1px solid #111812;
-      background: rgba(255, 255, 255, 0.7);
-    }
-
-    .mini-btn {
-      padding: 2px 7px;
-      background: #111812;
-      color: var(--lcd-bg);
-      border: none;
-      font-size: 10px;
-      font-weight: bold;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
     }
+    button:hover { background: #b91c1c; }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    .btn-sub {
+      background: #f3f4f6;
+      color: #333333;
+      margin-top: 8px;
+    }
+    .btn-sub:hover { background: #e5e7eb; }
+    .msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .msg.info { background: #eff6ff; color: #1d4ed8; display: block; }
+    .msg.success { background: #ecfdf5; color: #047857; display: block; }
+    .msg.error { background: #fef2f2; color: #b91c1c; display: block; }
+    .meta {
+      text-align: center;
+      font-size: 12px;
+      color: #888888;
+      margin-top: 12px;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #111111;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      width: auto;
+      padding: 0;
+      text-decoration: underline;
+    }
+    .link-btn:hover { background: none; color: #dc2626; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
+  <div class="card">
+    <div class="header">
+      <img src="https://i.ibb.co/HTmTbRq0/Screenshot-2026-12-24-122053.png" alt="Logo" />
+      <h1>Xác minh địa chỉ Email</h1>
+      <p>Mã xác thực 8 chữ số có hiệu lực trong 10 phút</p>
+    </div>
 
-  <!-- Thanh đổi màu vỏ máy thật -->
-  <div class="shell-picker">
-    <span>Màu vỏ máy:</span>
-    <div class="dot" style="background:#1e2024;" title="Đen Carbon" onclick="setShell('black')"></div>
-    <div class="dot" style="background:#f1f5f9;" title="Trắng Xám" onclick="setShell('white')"></div>
-    <div class="dot" style="background:#fbcfe8;" title="Hồng Pastel" onclick="setShell('pink')"></div>
-  </div>
+    <div id="step-email">
+      <label for="email">Địa chỉ Email</label>
+      <input type="email" id="email" placeholder="name@example.com" autocomplete="email" />
+      <button id="btn-send">Gửi mã xác thực</button>
+    </div>
 
-  <div class="casio-580">
-    <!-- Phần đầu máy -->
-    <div class="top-brand">
-      <div class="brand-left">
-        <div class="casio-logo">CASIO</div>
-        <div class="model-code">fx-580VN X</div>
-      </div>
-      <div class="brand-right">
-        <div class="solar-cell" title="Pin năng lượng mặt trời">
-          <div></div><div></div><div></div><div></div>
-        </div>
-        <div class="classwiz-label">CLASSWIZ</div>
+    <div id="step-otp" class="hidden">
+      <p style="font-size: 13px; color: #555555; margin-bottom: 12px;">
+        Đã gửi mã tới <strong id="display-email"></strong>.
+      </p>
+      <label for="otp">Nhập mã xác thực (8 số)</label>
+      <input type="text" id="otp" class="otp-input" maxlength="8" inputmode="numeric" placeholder="00000000" />
+      <button id="btn-verify">Xác nhận</button>
+      <button id="btn-back" class="btn-sub">Đổi email khác</button>
+      <div class="meta">
+        <span id="countdown-text">Gửi lại sau <strong id="timer">60</strong>s</span>
+        <button id="btn-resend" class="link-btn hidden">Gửi lại mã</button>
       </div>
     </div>
 
-    <!-- Màn hình LCD -->
-    <div class="lcd-bezel">
-      <div class="lcd-screen">
-        <div class="lcd-status">
-          <div class="status-tags">
-            <span class="tag" id="tagS">S</span>
-            <span class="tag" id="tagA">A</span>
-            <span class="tag" id="tagAngle" onclick="toggleAngle()" style="cursor:pointer;">D</span>
-            <span class="tag">MATH</span>
-          </div>
-          <span id="modeTitle">1: Tính toán</span>
-        </div>
-
-        <!-- 1. Màn hình tính toán chuẩn -->
-        <div id="calcView">
-          <div class="lcd-input" id="lcdInput"><span class="cursor"></span></div>
-          <div class="lcd-output" id="lcdOutput">0</div>
-        </div>
-
-        <!-- 2. Màn hình MENU 580VN X -->
-        <div id="menuView">
-          <div style="font-weight:bold;">Chọn chế độ (bấm phím số):</div>
-          <div class="menu-grid">
-            <div class="menu-item selected" onclick="selectMode(1)">1: Tính toán</div>
-            <div class="menu-item" onclick="selectMode(2)">2: Số phức</div>
-            <div class="menu-item" onclick="selectMode(3)">3: Hệ đếm</div>
-            <div class="menu-item" onclick="selectMode(7)">7: Bảng f(x)</div>
-            <div class="menu-item" onclick="selectMode(9)">9: PT/Hệ PT</div>
-            <div class="menu-item" onclick="selectMode(1)">AC: Thoát</div>
-          </div>
-        </div>
-
-        <!-- 3. Màn hình Giải Phương Trình (MENU 9) -->
-        <div id="eqView">
-          <div><strong>PT Bậc 2:</strong> ax² + bx + c = 0</div>
-          <div style="display:flex; gap:3px; margin:4px 0; align-items:center;">
-            a=<input type="number" id="eqA" class="mini-input" value="1">
-            b=<input type="number" id="eqB" class="mini-input" value="-3">
-            c=<input type="number" id="eqC" class="mini-input" value="2">
-            <button class="mini-btn" onclick="solveEq()">=</button>
-          </div>
-          <div id="eqOut" style="font-weight:900;">x₁ = 2 ; x₂ = 1</div>
-        </div>
-
-        <!-- 4. Màn hình Bảng giá trị TABLE (MENU 7) -->
-        <div id="tableView">
-          <div style="display:flex; gap:4px; align-items:center;">
-            f(x)=<input type="text" id="tblFunc" class="mini-input" style="width:95px;" value="x^2 - 2">
-            Từ <input type="number" id="tblStart" class="mini-input" style="width:36px;" value="1">
-            Đến <input type="number" id="tblEnd" class="mini-input" style="width:36px;" value="4">
-            <button class="mini-btn" onclick="runTable()">=</button>
-          </div>
-          <div id="tblOut" style="margin-top:4px; font-weight:bold; max-height:48px; overflow-y:auto;"></div>
-        </div>
-      </div>
+    <div id="step-done" class="hidden" style="text-align: center;">
+      <p style="font-size: 15px; font-weight: bold; color: #047857; margin-bottom: 6px;">Xác minh thành công</p>
+      <p style="font-size: 13px; color: #555555; margin-bottom: 16px;">
+        Email <strong id="verified-email"></strong> đã được xác nhận.
+      </p>
+      <button id="btn-restart" class="btn-sub">Xác minh email khác</button>
     </div>
 
-    <!-- Cụm phím điều khiển trên cùng -->
-    <div class="control-cluster">
-      <div class="ctrl-col">
-        <button class="btn-oval txt-shift" onclick="toggleShift()">SHIFT</button>
-        <button class="btn-oval" onclick="insert('OPTN')">OPTN</button>
-      </div>
-      <div class="ctrl-col">
-        <button class="btn-oval txt-alpha" onclick="toggleAlpha()">ALPHA</button>
-        <button class="btn-oval" onclick="calcVarX()">CALC</button>
-      </div>
-
-      <!-- D-Pad tròn 4 chiều -->
-      <div class="dpad-ring">
-        <button class="dpad-btn dpad-up" onclick="recallHistory()">▲</button>
-        <button class="dpad-btn dpad-down" onclick="toggleFrac()">▼</button>
-        <button class="dpad-btn dpad-left" onclick="moveCursor(-1)">◀</button>
-        <button class="dpad-btn dpad-right" onclick="moveCursor(1)">▶</button>
-        <div class="dpad-center"></div>
-      </div>
-
-      <div class="ctrl-col">
-        <button class="btn-oval" onclick="openMenu()">MENU</button>
-        <button class="btn-oval" onclick="pressKey('∫(', 'd/dx(')">∫dx</button>
-      </div>
-      <div class="ctrl-col">
-        <button class="btn-oval" onclick="clearAll()">ON</button>
-        <button class="btn-oval" onclick="toggleAngle()">DRG</button>
-      </div>
-    </div>
-
-    <!-- ĐỦ 4 HÀNG PHÍM KHOA HỌC (24 PHÍM CHUẨN CASIO FX-580VN X) -->
-    <div class="sci-section">
-      <!-- Hàng 1 -->
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">SOLVE</span><span class="a-lbl">=</span></div>
-        <button class="btn-sci" onclick="pressKey('x', 'x', '=')">x</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">d/dx</span><span class="a-lbl">:</span></div>
-        <button class="btn-sci" onclick="pressKey('/', 'd/dx(', ':')">■/□</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">³√</span></div>
-        <button class="btn-sci" onclick="pressKey('√(', '³√(')">√■</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">x³</span></div>
-        <button class="btn-sci" onclick="pressKey('^2', '^3')">x²</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">ⁿ√</span></div>
-        <button class="btn-sci" onclick="pressKey('^', '^(1/')">x^■</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">10^■</span></div>
-        <button class="btn-sci" onclick="pressKey('log(', '10^(')">log_■</button>
-      </div>
-
-      <!-- Hàng 2 -->
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">FACT</span><span class="a-lbl">A</span></div>
-        <button class="btn-sci" onclick="pressKey('°', 'fact', 'A')">° ' "</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">x!</span><span class="a-lbl">B</span></div>
-        <button class="btn-sci" onclick="pressKey('^-1', '!', 'B')">x⁻¹</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">Abs</span><span class="a-lbl">C</span></div>
-        <button class="btn-sci" onclick="pressKey('sin(', 'abs(', 'C')">sin</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">cos⁻¹</span><span class="a-lbl">D</span></div>
-        <button class="btn-sci" onclick="pressKey('cos(', 'acos(', 'D')">cos</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">tan⁻¹</span><span class="a-lbl">E</span></div>
-        <button class="btn-sci" onclick="pressKey('tan(', 'atan(', 'E')">tan</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">e^■</span><span class="a-lbl">F</span></div>
-        <button class="btn-sci" onclick="pressKey('ln(', 'e^(', 'F')">ln</button>
-      </div>
-
-      <!-- Hàng 3 -->
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">RECALL</span></div>
-        <button class="btn-sci" onclick="storeAns()">STO</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">←</span><span class="a-lbl">i</span></div>
-        <button class="btn-sci" onclick="pressKey('×10^', '×10^', 'i')">ENG</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">%</span></div>
-        <button class="btn-sci" onclick="pressKey('(', '/100')">(</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">,</span><span class="a-lbl">x</span></div>
-        <button class="btn-sci" onclick="pressKey(')', ',', 'x')">)</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">a b/c</span><span class="a-lbl">y</span></div>
-        <button class="btn-sci" onclick="toggleFrac()">S⇔D</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">M-</span><span class="a-lbl">M</span></div>
-        <button class="btn-sci" onclick="memPlus()">M+</button>
-      </div>
-
-      <!-- Hàng 4 (hàng mở rộng đầy đủ tính năng tổ hợp, góc, hằng số) -->
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">sin⁻¹</span></div>
-        <button class="btn-sci" onclick="pressKey('asin(', 'asin(')">sin⁻¹</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">nPr</span></div>
-        <button class="btn-sci" onclick="pressKey('nCr(', 'nPr(')">nCr</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">Pol(</span></div>
-        <button class="btn-sci" onclick="pressKey('abs(', 'abs(')">Abs</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">e</span></div>
-        <button class="btn-sci" onclick="pressKey('π', 'e')">π</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">RanInt</span></div>
-        <button class="btn-sci" onclick="insertRand()">Ran#</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">GCD</span></div>
-        <button class="btn-sci" onclick="pressKey('gcd(', 'lcm(')">GCD</button>
-      </div>
-    </div>
-
-    <!-- ĐỦ 4 HÀNG PHÍM SỐ CHÍNH (20 PHÍM CHUẨN CASIO FX-580VN X) -->
-    <div class="num-section">
-      <!-- Hàng 1 -->
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">CONST</span></div>
-        <button class="btn-num" onclick="numPress('7')">7</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">CONV</span></div>
-        <button class="btn-num" onclick="numPress('8')">8</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">RESET</span></div>
-        <button class="btn-num" onclick="numPress('9')">9</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">INS</span></div>
-        <button class="btn-num btn-orange" onclick="delChar()">DEL</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">OFF</span></div>
-        <button class="btn-num btn-orange" onclick="clearAll()">AC</button>
-      </div>
-
-      <!-- Hàng 2 -->
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">MATRIX</span></div>
-        <button class="btn-num" onclick="numPress('4')">4</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">VECTOR</span></div>
-        <button class="btn-num" onclick="numPress('5')">5</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"></div>
-        <button class="btn-num" onclick="numPress('6')">6</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"></div>
-        <button class="btn-num btn-op" onclick="insert('×')">×</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"></div>
-        <button class="btn-num btn-op" onclick="insert('÷')">÷</button>
-      </div>
-
-      <!-- Hàng 3 -->
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">STAT</span></div>
-        <button class="btn-num" onclick="numPress('1')">1</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">CMPLX</span></div>
-        <button class="btn-num" onclick="numPress('2')">2</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">DISTR</span></div>
-        <button class="btn-num" onclick="numPress('3')">3</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"></div>
-        <button class="btn-num btn-op" onclick="insert('+')">+</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"></div>
-        <button class="btn-num btn-op" onclick="insert('-')">−</button>
-      </div>
-
-      <!-- Hàng 4 -->
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">Rnd</span></div>
-        <button class="btn-num" onclick="numPress('0')">0</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">Ran#</span></div>
-        <button class="btn-num" onclick="insert('.')">.</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">π</span><span class="a-lbl">e</span></div>
-        <button class="btn-num" style="font-size:12px;" onclick="pressKey('×10^', 'π', 'e')">×10ˣ</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">PreAns</span></div>
-        <button class="btn-num" style="font-size:13px;" onclick="insert('Ans')">Ans</button>
-      </div>
-      <div class="key-unit">
-        <div class="key-cap-labels"><span class="s-lbl">≈</span></div>
-        <button class="btn-num btn-op" onclick="evaluateExpr()">=</button>
-      </div>
-    </div>
+    <div id="status-msg" class="msg"></div>
   </div>
 
   <script>
-    let expr = '';
-    let cursorPos = 0;
-    let isShift = false;
-    let isAlpha = false;
-    let angleUnit = 'D'; // D = DEG, R = RAD
-    let lastAns = 0;
-    let memVal = 0;
-    let vars = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, x: 0, y: 0 };
-    let isStoPending = false;
-    let lastRawResult = 0;
-    let isFracMode = true;
-    let currentView = 'calc'; // 'calc', 'menu', 'eq', 'table'
-    let historyList = [];
+    const PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+    const SERVICE_ID = "YOUR_SERVICE_ID";
+    const TEMPLATE_ID = "YOUR_TEMPLATE_ID";
 
-    const lcdInput = document.getElementById('lcdInput');
-    const lcdOutput = document.getElementById('lcdOutput');
-    const tagS = document.getElementById('tagS');
-    const tagA = document.getElementById('tagA');
-    const tagAngle = document.getElementById('tagAngle');
-    const modeTitle = document.getElementById('modeTitle');
+    const OTP_TTL_MS = 10 * 60 * 1000;
+    const RESEND_SECONDS = 60;
 
-    function setShell(color) {
-      document.body.className = color === 'black' ? '' : 'shell-' + color;
+    if (PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
+      emailjs.init({ publicKey: PUBLIC_KEY });
     }
 
-    function renderInput() {
-      const left = expr.slice(0, cursorPos);
-      const right = expr.slice(cursorPos);
-      lcdInput.innerHTML = escapeHtml(left) + '<span class="cursor"></span>' + escapeHtml(right);
+    let currentEmail = "";
+    let currentOtp = null;
+    let expiresAt = 0;
+    let timerId = null;
+
+    const stepEmail = document.getElementById("step-email");
+    const stepOtp = document.getElementById("step-otp");
+    const stepDone = document.getElementById("step-done");
+    const emailInput = document.getElementById("email");
+    const otpInput = document.getElementById("otp");
+    const displayEmail = document.getElementById("display-email");
+    const verifiedEmail = document.getElementById("verified-email");
+    const statusMsg = document.getElementById("status-msg");
+    const btnSend = document.getElementById("btn-send");
+    const btnVerify = document.getElementById("btn-verify");
+    const btnBack = document.getElementById("btn-back");
+    const btnResend = document.getElementById("btn-resend");
+    const btnRestart = document.getElementById("btn-restart");
+    const countdownText = document.getElementById("countdown-text");
+    const timerEl = document.getElementById("timer");
+
+    function showMsg(text, type = "info") {
+      statusMsg.textContent = text;
+      statusMsg.className = `msg ${type}`;
     }
 
-    function escapeHtml(str) {
-      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    function clearMsg() {
+      statusMsg.textContent = "";
+      statusMsg.className = "msg";
     }
 
-    function clearMods() {
-      isShift = false;
-      isAlpha = false;
-      tagS.classList.remove('s-on');
-      tagA.classList.remove('a-on');
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
 
-    function toggleShift() {
-      isShift = !isShift;
-      if (isShift) isAlpha = false;
-      tagS.classList.toggle('s-on', isShift);
-      tagA.classList.remove('a-on');
+    function generateOtp8() {
+      return String(Math.floor(10000000 + Math.random() * 90000000));
     }
 
-    function toggleAlpha() {
-      isAlpha = !isAlpha;
-      if (isAlpha) isShift = false;
-      tagA.classList.toggle('a-on', isAlpha);
-      tagS.classList.remove('s-on');
-    }
+    function startCountdown() {
+      clearInterval(timerId);
+      let left = RESEND_SECONDS;
+      timerEl.textContent = left;
+      countdownText.classList.remove("hidden");
+      btnResend.classList.add("hidden");
 
-    function toggleAngle() {
-      angleUnit = angleUnit === 'D' ? 'R' : 'D';
-      tagAngle.textContent = angleUnit;
-    }
-
-    function switchView(viewName, title) {
-      currentView = viewName;
-      modeTitle.textContent = title;
-      document.getElementById('calcView').style.display = viewName === 'calc' ? 'flex' : 'none';
-      document.getElementById('menuView').style.display = viewName === 'menu' ? 'flex' : 'none';
-      document.getElementById('eqView').style.display = viewName === 'eq' ? 'flex' : 'none';
-      document.getElementById('tableView').style.display = viewName === 'table' ? 'flex' : 'none';
-    }
-
-    function openMenu() {
-      switchView('menu', 'MENU');
-    }
-
-    function selectMode(num) {
-      if (num === 1) switchView('calc', '1: Tính toán');
-      else if (num === 2) switchView('calc', '2: Số phức');
-      else if (num === 3) switchView('calc', '3: Hệ đếm');
-      else if (num === 7) {
-        switchView('table', '7: Bảng giá trị');
-        runTable();
-      } else if (num === 9) {
-        switchView('eq', '9: Phương trình');
-        solveEq();
-      }
-    }
-
-    function numPress(digit) {
-      if (currentView === 'menu') {
-        selectMode(parseInt(digit));
-        return;
-      }
-      if (currentView !== 'calc') switchView('calc', '1: Tính toán');
-      insert(digit);
-    }
-
-    function insert(token) {
-      if (currentView !== 'calc') switchView('calc', '1: Tính toán');
-      expr = expr.slice(0, cursorPos) + token + expr.slice(cursorPos);
-      cursorPos += token.length;
-      clearMods();
-      renderInput();
-    }
-
-    function pressKey(norm, shft, alph) {
-      if (isStoPending && alph && vars.hasOwnProperty(alph)) {
-        vars[alph] = lastAns;
-        isStoPending = false;
-        lcdOutput.textContent = `Ans → ${alph} = ${lastAns}`;
-        clearMods();
-        return;
-      }
-      let tok = norm;
-      if (isShift && shft) tok = shft;
-      else if (isAlpha && alph) tok = alph;
-
-      if (tok === 'fact') insert('!');
-      else insert(tok);
-    }
-
-    function storeAns() {
-      isStoPending = true;
-      lcdOutput.textContent = 'STO → [Chọn biến A-F, x, y]';
-    }
-
-    function memPlus() {
-      memVal += lastAns;
-      lcdOutput.textContent = `M = ${Number(memVal.toPrecision(10))}`;
-    }
-
-    function insertRand() {
-      insert(Math.random().toFixed(3));
-    }
-
-    function moveCursor(dir) {
-      cursorPos = Math.max(0, Math.min(expr.length, cursorPos + dir));
-      renderInput();
-    }
-
-    function recallHistory() {
-      if (historyList.length > 0) {
-        expr = historyList[historyList.length - 1];
-        cursorPos = expr.length;
-        renderInput();
-      }
-    }
-
-    function delChar() {
-      if (cursorPos === 0) return;
-      expr = expr.slice(0, cursorPos - 1) + expr.slice(cursorPos);
-      cursorPos--;
-      renderInput();
-    }
-
-    function clearAll() {
-      if (currentView !== 'calc') switchView('calc', '1: Tính toán');
-      expr = '';
-      cursorPos = 0;
-      isStoPending = false;
-      lcdOutput.textContent = '0';
-      clearMods();
-      renderInput();
-    }
-
-    // Các hàm toán học chuẩn xác
-    function factorial(n) {
-      if (n < 0 || !Number.isInteger(n)) throw new Error('Math ERROR');
-      if (n > 170) return Infinity;
-      let r = 1;
-      for (let i = 2; i <= n; i++) r *= i;
-      return r;
-    }
-
-    function nCr(n, r) {
-      if (n < r || n < 0 || r < 0) throw new Error('Math ERROR');
-      return factorial(n) / (factorial(r) * factorial(n - r));
-    }
-
-    function nPr(n, r) {
-      if (n < r || n < 0 || r < 0) throw new Error('Math ERROR');
-      return factorial(n) / factorial(n - r);
-    }
-
-    function gcd(a, b) {
-      a = Math.abs(Math.round(a));
-      b = Math.abs(Math.round(b));
-      while (b) { [a, b] = [b, a % b]; }
-      return a;
-    }
-
-    function lcm(a, b) {
-      return Math.abs(a * b) / gcd(a, b);
-    }
-
-    function toRad(x) {
-      return angleUnit === 'D' ? (x * Math.PI) / 180 : x;
-    }
-
-    function fromRad(x) {
-      return angleUnit === 'D' ? (x * 180) / Math.PI : x;
-    }
-
-    function toFraction(num) {
-      if (!Number.isFinite(num) || Number.isInteger(num)) return null;
-      const tol = 1e-9;
-      let h1 = 1, h2 = 0, k1 = 0, k2 = 1;
-      let b = Math.abs(num);
-      let iter = 0;
-      do {
-        let a = Math.floor(b);
-        let t = h1; h1 = a * h1 + h2; h2 = t;
-        t = k1; k1 = a * k1 + k2; k2 = t;
-        if (Math.abs(b - a) < tol) break;
-        b = 1 / (b - a);
-        iter++;
-      } while (Math.abs(Math.abs(num) - h1 / k1) > Math.abs(num) * tol && iter < 25);
-
-      if (k1 > 1 && k1 <= 10000) {
-        return (num < 0 ? '-' : '') + h1 + '⁄' + k1;
-      }
-      return null;
-    }
-
-    function formatVal(num) {
-      if (Number.isNaN(num) || !Number.isFinite(num)) return 'Math ERROR';
-      const clean = Number(num.toPrecision(12));
-      if (isFracMode) {
-        const frac = toFraction(clean);
-        if (frac) return frac;
-      }
-      return clean.toString();
-    }
-
-    function toggleFrac() {
-      isFracMode = !isFracMode;
-      lcdOutput.textContent = formatVal(lastRawResult);
-    }
-
-    function calcVarX() {
-      const val = prompt('Nhập giá trị cho biến X:', vars.x);
-      if (val !== null && !isNaN(parseFloat(val))) {
-        vars.x = parseFloat(val);
-        evaluateExpr();
-      }
-    }
-
-    function parseAndEval(rawStr) {
-      let s = rawStr;
-      const openP = (s.match(/\(/g) || []).length;
-      const closeP = (s.match(/\)/g) || []).length;
-      if (openP > closeP) s += ')'.repeat(openP - closeP);
-
-      // Nhân ngầm: 2π, 2(3+4), 2sin(30), 2x
-      s = s
-        .replace(/(\d)(π|e|Ans|[A-Fxy]|\(|√|³√|sin|cos|tan|asin|acos|atan|log|ln|abs|nCr|nPr)/g, '$1*$2')
-        .replace(/(\)|π|e|Ans|[A-Fxy])(\d|\(|π|e|Ans|[A-Fxy])/g, '$1*$2');
-
-      // Giai thừa
-      s = s.replace(/(\d+(?:\.\d+)?)!/g, 'factorial($1)');
-
-      // Đổi ký hiệu toán học sang JS
-      s = s
-        .replace(/×/g, '*')
-        .replace(/÷/g, '/')
-        .replace(/\^/g, '**')
-        .replace(/π/g, 'Math.PI')
-        .replace(/\be\b/g, 'Math.E')
-        .replace(/\bAns\b/g, `(${lastAns})`)
-        .replace(/\b([A-Fxy])\b/g, (m) => `(${vars[m]})`)
-        .replace(/³√\(/g, 'Math.cbrt(')
-        .replace(/√\(/g, 'Math.sqrt(')
-        .replace(/\babs\(/g, 'Math.abs(')
-        .replace(/\blog\(/g, 'Math.log10(')
-        .replace(/\bln\(/g, 'Math.log(')
-        .replace(/\basin\(/g, 'fromRad(Math.asin(')
-        .replace(/\bacos\(/g, 'fromRad(Math.acos(')
-        .replace(/\batan\(/g, 'fromRad(Math.atan(')
-        .replace(/\bsin\(/g, 'Math.sin(toRad(')
-        .replace(/\bcos\(/g, 'Math.cos(toRad(')
-        .replace(/\btan\(/g, 'Math.tan(toRad(');
-
-      s = balanceTrig(s);
-      return Function('"use strict"; return (' + s + ')')();
-    }
-
-    function balanceTrig(str) {
-      const prefixes = ['Math.sin(toRad(', 'Math.cos(toRad(', 'Math.tan(toRad(', 'fromRad(Math.asin(', 'fromRad(Math.acos(', 'fromRad(Math.atan('];
-      let res = str;
-      prefixes.forEach(p => {
-        let idx = res.indexOf(p);
-        while (idx !== -1) {
-          let depth = 0;
-          for (let i = idx + p.length - 1; i < res.length; i++) {
-            if (res[i] === '(') depth++;
-            else if (res[i] === ')') {
-              depth--;
-              if (depth === 0) {
-                res = res.slice(0, i) + ')' + res.slice(i);
-                break;
-              }
-            }
-          }
-          idx = res.indexOf(p, idx + p.length);
+      timerId = setInterval(() => {
+        left -= 1;
+        timerEl.textContent = left;
+        if (left <= 0) {
+          clearInterval(timerId);
+          countdownText.classList.add("hidden");
+          btnResend.classList.remove("hidden");
         }
+      }, 1000);
+    }
+
+    async function sendOtpCode(email) {
+      currentOtp = generateOtp8();
+      expiresAt = Date.now() + OTP_TTL_MS;
+
+      if (
+        PUBLIC_KEY === "YOUR_PUBLIC_KEY" ||
+        SERVICE_ID === "YOUR_SERVICE_ID" ||
+        TEMPLATE_ID === "YOUR_TEMPLATE_ID"
+      ) {
+        showMsg(`Chế độ test (chưa gắn key). Mã OTP: ${currentOtp}`, "info");
+        return;
+      }
+
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+        to_email: email,
+        otp_code: currentOtp,
       });
-      return res;
+      showMsg("Đã gửi mã xác thực. Kiểm tra cả hộp thư Spam.", "success");
     }
 
-    function evaluateExpr() {
-      if (!expr.trim()) return;
+    btnSend.addEventListener("click", async () => {
+      const email = emailInput.value.trim();
+      if (!isValidEmail(email)) {
+        showMsg("Email không hợp lệ.", "error");
+        return;
+      }
+
+      currentEmail = email;
+      btnSend.disabled = true;
+      btnSend.textContent = "Đang gửi...";
+      clearMsg();
+
       try {
-        historyList.push(expr);
-        const val = parseAndEval(expr);
-        if (typeof val !== 'number' || Number.isNaN(val) || !Number.isFinite(val)) {
-          throw new Error('Math ERROR');
-        }
-        lastAns = Number(val.toPrecision(12));
-        lastRawResult = lastAns;
-        isFracMode = true;
-        lcdOutput.textContent = formatVal(lastRawResult);
-      } catch (e) {
-        lcdOutput.textContent = 'Syntax ERROR';
+        await sendOtpCode(currentEmail);
+        displayEmail.textContent = currentEmail;
+        stepEmail.classList.add("hidden");
+        stepOtp.classList.remove("hidden");
+        otpInput.value = "";
+        otpInput.focus();
+        startCountdown();
+      } catch (err) {
+        showMsg("Gửi thất bại: " + (err?.text || err?.message || "Kiểm tra EmailJS"), "error");
+      } finally {
+        btnSend.disabled = false;
+        btnSend.textContent = "Gửi mã xác thực";
       }
-    }
-
-    // Giải phương trình bậc 2 (MENU 9)
-    function solveEq() {
-      const a = parseFloat(document.getElementById('eqA').value);
-      const b = parseFloat(document.getElementById('eqB').value);
-      const c = parseFloat(document.getElementById('eqC').value);
-      const out = document.getElementById('eqOut');
-      if (!a) { out.textContent = 'a phải khác 0'; return; }
-      const d = b * b - 4 * a * c;
-      if (d > 0) {
-        const x1 = Number(((-b + Math.sqrt(d)) / (2 * a)).toPrecision(7));
-        const x2 = Number(((-b - Math.sqrt(d)) / (2 * a)).toPrecision(7));
-        out.textContent = `x₁ = ${x1} ; x₂ = ${x2}`;
-      } else if (d === 0) {
-        out.textContent = `x = ${Number((-b / (2 * a)).toPrecision(7))}`;
-      } else {
-        const re = Number((-b / (2 * a)).toPrecision(5));
-        const im = Number((Math.sqrt(-d) / (2 * a)).toPrecision(5));
-        out.textContent = `x₁=${re}+${im}i ; x₂=${re}-${im}i`;
-      }
-    }
-
-    // Bảng giá trị f(x) (MENU 7)
-    function runTable() {
-      const fn = document.getElementById('tblFunc').value;
-      const start = parseInt(document.getElementById('tblStart').value);
-      const end = parseInt(document.getElementById('tblEnd').value);
-      const out = document.getElementById('tblOut');
-      let rows = [];
-      const oldX = vars.x;
-      try {
-        for (let x = start; x <= Math.min(end, start + 15); x++) {
-          vars.x = x;
-          const y = Number(parseAndEval(fn).toPrecision(8));
-          rows.push(`x=${x} → f(x)=${y}`);
-        }
-        out.innerHTML = rows.join(' | ');
-      } catch (e) {
-        out.textContent = 'Lỗi hàm f(x)';
-      }
-      vars.x = oldX;
-    }
-
-    // Bàn phím máy tính vật lý
-    document.addEventListener('keydown', (e) => {
-      if (currentView !== 'calc') return;
-      if (e.key >= '0' && e.key <= '9') insert(e.key);
-      else if (e.key === '.') insert('.');
-      else if (e.key === '+') insert('+');
-      else if (e.key === '-') insert('-');
-      else if (e.key === '*') insert('×');
-      else if (e.key === '/') { e.preventDefault(); insert('÷'); }
-      else if (e.key === '(' || e.key === ')') insert(e.key);
-      else if (e.key === '^') insert('^');
-      else if (e.key === 'ArrowLeft') moveCursor(-1);
-      else if (e.key === 'ArrowRight') moveCursor(1);
-      else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); evaluateExpr(); }
-      else if (e.key === 'Backspace') delChar();
-      else if (e.key === 'Escape') clearAll();
     });
 
-    renderInput();
+    btnResend.addEventListener("click", async () => {
+      btnResend.classList.add("hidden");
+      try {
+        await sendOtpCode(currentEmail);
+        startCountdown();
+      } catch (err) {
+        showMsg("Không thể gửi lại mã.", "error");
+        btnResend.classList.remove("hidden");
+      }
+    });
+
+    btnVerify.addEventListener("click", () => {
+      const code = otpInput.value.trim();
+      if (!/^\d{8}$/.test(code)) {
+        showMsg("Vui lòng nhập đủ 8 chữ số.", "error");
+        return;
+      }
+      if (!currentOtp || Date.now() > expiresAt) {
+        showMsg("Mã đã hết hạn.", "error");
+        return;
+      }
+      if (code !== currentOtp) {
+        showMsg("Mã xác thực không đúng.", "error");
+        return;
+      }
+
+      clearInterval(timerId);
+      currentOtp = null;
+      clearMsg();
+      verifiedEmail.textContent = currentEmail;
+      stepOtp.classList.add("hidden");
+      stepDone.classList.remove("hidden");
+    });
+
+    btnBack.addEventListener("click", () => {
+      clearInterval(timerId);
+      clearMsg();
+      stepOtp.classList.add("hidden");
+      stepEmail.classList.remove("hidden");
+    });
+
+    btnRestart.addEventListener("click", () => {
+      clearMsg();
+      emailInput.value = "";
+      stepDone.classList.add("hidden");
+      stepEmail.classList.remove("hidden");
+    });
   </script>
 </body>
 </html>
