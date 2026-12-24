@@ -173,7 +173,7 @@
       padding: 0;
       text-decoration: underline;
     }
-    .link-btn:hover {
+    .link-btn:hover:not(:disabled) {
       background: none;
       box-shadow: none;
       color: #ffffff;
@@ -206,7 +206,7 @@
         <div class="sys-info">
           &gt; PROTOCOL: EMAILJS_API_V4 // TLS 1.3<br />
           &gt; TOKEN_LENGTH: 8_DIGITS // TTL: 600s (10 MIN)<br />
-          &gt; VERIFY_MODE: UNLIMITED_RETRY
+          &gt; DISPATCH_COOLDOWN: NONE // VERIFY_MODE: UNLIMITED_RETRY
         </div>
       </div>
 
@@ -224,8 +224,7 @@
         <input type="text" id="otp" class="otp-input" maxlength="8" inputmode="numeric" placeholder="00000000" />
         <button id="btn-verify">[ VERIFY_TOKEN ]</button>
         <div class="meta">
-          <span id="countdown-text">&gt; RESEND_COOLDOWN: <strong id="timer">60</strong>s</span>
-          <button id="btn-resend" class="link-btn hidden">[ RETRY_DISPATCH ]</button>
+          <button id="btn-resend" class="link-btn">[ RETRY_DISPATCH ]</button>
         </div>
       </div>
 
@@ -238,7 +237,7 @@
       </div>
 
       <div id="log-box" class="log-box">
-        <div>[SYSTEM] Initialized EmailJS module. Unlimited verify retry enabled.</div>
+        <div>[SYSTEM] Initialized EmailJS module. Instant resend &amp; unlimited verify retry enabled.</div>
       </div>
     </div>
   </div>
@@ -249,15 +248,13 @@
     const TEMPLATE_ID = "template_vx4assr";
 
     const OTP_TTL_MS = 10 * 60 * 1000;
-    const RESEND_SECONDS = 60;
-    const KEEP_OTP_AFTER_VERIFY = false; // Đổi thành true nếu muốn giữ nguyên mã để bấm verify lại nhiều lần
+    const KEEP_OTP_AFTER_VERIFY = false;
 
     emailjs.init({ publicKey: PUBLIC_KEY });
 
     let currentEmail = "";
     let currentOtp = null;
     let expiresAt = 0;
-    let timerId = null;
     let verifyCount = 0;
 
     const stepEmail = document.getElementById("step-email");
@@ -272,8 +269,6 @@
     const btnVerify = document.getElementById("btn-verify");
     const btnResend = document.getElementById("btn-resend");
     const btnReverify = document.getElementById("btn-reverify");
-    const countdownText = document.getElementById("countdown-text");
-    const timerEl = document.getElementById("timer");
 
     function addLog(text, type = "") {
       const time = new Date().toLocaleTimeString("en-GB");
@@ -291,25 +286,6 @@
 
     function generateOtp8() {
       return String(Math.floor(10000000 + Math.random() * 90000000));
-    }
-
-    function startCountdown() {
-      clearInterval(timerId);
-      let left = RESEND_SECONDS;
-      timerEl.textContent = left;
-      countdownText.classList.remove("hidden");
-      btnResend.classList.add("hidden");
-
-      timerId = setInterval(() => {
-        left -= 1;
-        timerEl.textContent = left;
-        if (left <= 0) {
-          clearInterval(timerId);
-          countdownText.classList.add("hidden");
-          btnResend.classList.remove("hidden");
-          addLog("Cooldown finished. Ready to resend.");
-        }
-      }, 1000);
     }
 
     async function sendOtpCode(email) {
@@ -343,7 +319,6 @@
         stepOtp.classList.remove("hidden");
         otpInput.value = "";
         otpInput.focus();
-        startCountdown();
       } catch (err) {
         const msg = err?.text || err?.message || JSON.stringify(err);
         addLog(`SEND FAILED: ${msg}`, "err");
@@ -355,14 +330,16 @@
     });
 
     btnResend.addEventListener("click", async () => {
-      btnResend.classList.add("hidden");
+      btnResend.disabled = true;
+      btnResend.textContent = "[ DISPATCHING... ]";
       try {
         await sendOtpCode(currentEmail);
-        startCountdown();
       } catch (err) {
         const msg = err?.text || err?.message || "Unknown error";
         addLog(`RESEND FAILED: ${msg}`, "err");
-        btnResend.classList.remove("hidden");
+      } finally {
+        btnResend.disabled = false;
+        btnResend.textContent = "[ RETRY_DISPATCH ]";
       }
     });
 
@@ -385,7 +362,6 @@
         return;
       }
 
-      clearInterval(timerId);
       if (!KEEP_OTP_AFTER_VERIFY) {
         currentOtp = null;
       }
