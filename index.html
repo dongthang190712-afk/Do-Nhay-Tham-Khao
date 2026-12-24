@@ -149,16 +149,14 @@
   </div>
 
   <script>
-    const PUBLIC_KEY = "YOUR_PUBLIC_KEY";
-    const SERVICE_ID = "YOUR_SERVICE_ID";
-    const TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+    const PUBLIC_KEY = "QPNqDiulFAr2XVW2Q";
+    const SERVICE_ID = "service_lnly1gt";
+    const TEMPLATE_ID = "template_vx4assr";
 
     const OTP_TTL_MS = 10 * 60 * 1000;
     const RESEND_SECONDS = 60;
 
-    if (PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
-      emailjs.init({ publicKey: PUBLIC_KEY });
-    }
+    emailjs.init({ publicKey: PUBLIC_KEY });
 
     let currentEmail = "";
     let currentOtp = null;
@@ -220,15 +218,6 @@
     async function sendOtpCode(email) {
       currentOtp = generateOtp8();
       expiresAt = Date.now() + OTP_TTL_MS;
-
-      if (
-        PUBLIC_KEY === "YOUR_PUBLIC_KEY" ||
-        SERVICE_ID === "YOUR_SERVICE_ID" ||
-        TEMPLATE_ID === "YOUR_TEMPLATE_ID"
-      ) {
-        showMsg(`Chế độ test (chưa gắn key). Mã OTP: ${currentOtp}`, "info");
-        return;
-      }
 
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
         to_email: email,
