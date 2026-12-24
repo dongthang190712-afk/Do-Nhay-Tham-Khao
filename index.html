@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[AUTH_GATEWAY] :: OTP Verification Terminal</title>
+  <title>SECURE OTP GATEWAY</title>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     * {
@@ -27,7 +27,7 @@
     }
     .terminal {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       background: #0a0d0a;
       border: 1.5px solid #00ff41;
       box-shadow: 0 0 28px rgba(0, 255, 65, 0.22), inset 0 0 12px rgba(0, 255, 65, 0.06);
@@ -65,7 +65,7 @@
       color: #86efac;
     }
     .banner .title {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       color: #00ff41;
       letter-spacing: 1px;
@@ -75,6 +75,21 @@
       font-size: 12.5px;
       font-weight: 600;
       color: #4ade80;
+    }
+    .promo-box {
+      background: #041206;
+      border: 1px solid #00ff41;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #00ff41;
+      font-weight: 700;
+    }
+    .promo-box span {
+      color: #86efac;
+      font-weight: 600;
     }
     label {
       display: block;
@@ -197,47 +212,53 @@
   <div class="terminal">
     <div class="topbar">
       <div class="dots"><span></span><span></span><span></span></div>
-      <div>root@auth-node:~# ./otp_verify.sh</div>
+      <div>root@auth-node:~# ./otp_gateway</div>
     </div>
 
     <div class="content">
       <div class="banner">
-        <div class="title">[ SECURE OTP GATEWAY v2.6 ]<span class="cursor"></span></div>
+        <div class="title">SECURE OTP GATEWAY v2.6<span class="cursor"></span></div>
         <div class="sys-info">
-          &gt; PROTOCOL: EMAILJS_API_V4 // TLS 1.3<br />
-          &gt; TOKEN_LENGTH: 8_DIGITS // TTL: 600s (10 MIN)<br />
-          &gt; DISPATCH_COOLDOWN: NONE // VERIFY_MODE: UNLIMITED_RETRY
+          &gt; PROTOCOL: EMAILJS API V4 // TLS 1.3<br />
+          &gt; TOKEN: 8 DIGITS // EXPIRES IN 10 MINUTES<br />
+          &gt; MODE: INSTANT DISPATCH // UNLIMITED RETRY
         </div>
       </div>
 
+      <div class="promo-box">
+        HIGH-SPEED MAIL TOOL ACTIVE<br />
+        <span>&gt; CAPACITY: UP TO 1,000 MAILS PER DAY</span><br />
+        <span>&gt; STATUS: ZERO COOLDOWN // FAST DELIVERY ENABLED</span>
+      </div>
+
       <div id="step-email">
-        <label for="email">&gt; ENTER TARGET_EMAIL:</label>
+        <label for="email">&gt; ENTER TARGET EMAIL:</label>
         <input type="email" id="email" placeholder="user@domain.com" autocomplete="email" />
-        <button id="btn-send">[ EXECUTE: SEND_OTP ]</button>
+        <button id="btn-send">SEND OTP NOW</button>
       </div>
 
       <div id="step-otp" class="hidden">
         <p style="font-size: 13.5px; font-weight: 600; color: #86efac; margin-bottom: 14px;">
-          &gt; PACKET DISPATCHED TO: <strong id="display-email" style="color: #ffffff;"></strong>
+          &gt; PACKET SENT TO: <strong id="display-email" style="color: #ffffff;"></strong>
         </p>
-        <label for="otp">&gt; INPUT 8-DIGIT AUTH_TOKEN:</label>
+        <label for="otp">&gt; ENTER 8-DIGIT AUTH TOKEN:</label>
         <input type="text" id="otp" class="otp-input" maxlength="8" inputmode="numeric" placeholder="00000000" />
-        <button id="btn-verify">[ VERIFY_TOKEN ]</button>
+        <button id="btn-verify">VERIFY TOKEN</button>
         <div class="meta">
-          <button id="btn-resend" class="link-btn">[ RETRY_DISPATCH ]</button>
+          <button id="btn-resend" class="link-btn">SEND AGAIN INSTANTLY</button>
         </div>
       </div>
 
       <div id="step-done" class="hidden" style="text-align: center; padding: 14px 0;">
-        <p style="font-size: 18px; font-weight: 700; color: #00ff41; margin-bottom: 8px;">[ ACCESS GRANTED ]</p>
+        <p style="font-size: 18px; font-weight: 700; color: #00ff41; margin-bottom: 8px;">ACCESS GRANTED</p>
         <p style="font-size: 14px; font-weight: 600; color: #86efac;">
           &gt; IDENTITY VERIFIED: <strong id="verified-email" style="color: #ffffff;"></strong>
         </p>
-        <button id="btn-reverify" class="btn-ghost">[ VERIFY_AGAIN_SAME_SESSION ]</button>
+        <button id="btn-reverify" class="btn-ghost">VERIFY AGAIN</button>
       </div>
 
       <div id="log-box" class="log-box">
-        <div>[SYSTEM] Initialized EmailJS module. Instant resend &amp; unlimited verify retry enabled.</div>
+        <div>&gt; SYSTEM ONLINE. Ready for instant dispatch.</div>
       </div>
     </div>
   </div>
@@ -275,7 +296,7 @@
       const line = document.createElement("div");
       if (type === "err") line.className = "log-err";
       if (type === "ok") line.className = "log-ok";
-      line.textContent = `[${time}] ${text}`;
+      line.textContent = `> ${time} - ${text}`;
       logBox.appendChild(line);
       logBox.scrollTop = logBox.scrollHeight;
     }
@@ -298,7 +319,7 @@
         to_email: email,
         otp_code: currentOtp,
       });
-      addLog(`DISPATCH OK (status ${res.status}: ${res.text}). Check Inbox & Spam.`, "ok");
+      addLog(`DISPATCH OK - Status ${res.status} ${res.text}. Check Inbox and Spam.`, "ok");
     }
 
     btnSend.addEventListener("click", async () => {
@@ -310,7 +331,7 @@
 
       currentEmail = email;
       btnSend.disabled = true;
-      btnSend.textContent = "[ SENDING... ]";
+      btnSend.textContent = "SENDING...";
 
       try {
         await sendOtpCode(currentEmail);
@@ -320,18 +341,18 @@
         otpInput.value = "";
         otpInput.focus();
       } catch (err) {
-        const msg = err?.text || err?.message || JSON.stringify(err);
+        const msg = err?.text || err?.message || "Unknown error";
         addLog(`SEND FAILED: ${msg}`, "err");
         console.error("EmailJS Error:", err);
       } finally {
         btnSend.disabled = false;
-        btnSend.textContent = "[ EXECUTE: SEND_OTP ]";
+        btnSend.textContent = "SEND OTP NOW";
       }
     });
 
     btnResend.addEventListener("click", async () => {
       btnResend.disabled = true;
-      btnResend.textContent = "[ DISPATCHING... ]";
+      btnResend.textContent = "DISPATCHING...";
       try {
         await sendOtpCode(currentEmail);
       } catch (err) {
@@ -339,7 +360,7 @@
         addLog(`RESEND FAILED: ${msg}`, "err");
       } finally {
         btnResend.disabled = false;
-        btnResend.textContent = "[ RETRY_DISPATCH ]";
+        btnResend.textContent = "SEND AGAIN INSTANTLY";
       }
     });
 
@@ -348,16 +369,16 @@
       const code = otpInput.value.trim();
 
       if (!/^\d{8}$/.test(code)) {
-        addLog(`VERIFY #${verifyCount} ERROR: Must be 8 digits. Retry allowed.`, "err");
+        addLog(`VERIFY ${verifyCount} ERROR: Must be 8 digits. Retry allowed.`, "err");
         otpInput.focus();
         return;
       }
       if (!currentOtp || Date.now() > expiresAt) {
-        addLog(`VERIFY #${verifyCount} ERROR: Token expired. Retry allowed.`, "err");
+        addLog(`VERIFY ${verifyCount} ERROR: Token expired. Retry allowed.`, "err");
         return;
       }
       if (code !== currentOtp) {
-        addLog(`VERIFY #${verifyCount} DENIED: Mismatch. Retry allowed.`, "err");
+        addLog(`VERIFY ${verifyCount} DENIED: Mismatch. Retry allowed.`, "err");
         otpInput.select();
         return;
       }
@@ -365,7 +386,7 @@
       if (!KEEP_OTP_AFTER_VERIFY) {
         currentOtp = null;
       }
-      addLog(`VERIFY #${verifyCount} OK: ACCESS GRANTED.`, "ok");
+      addLog(`VERIFY ${verifyCount} OK: ACCESS GRANTED.`, "ok");
       verifiedEmail.textContent = currentEmail;
       stepOtp.classList.add("hidden");
       stepDone.classList.remove("hidden");
@@ -376,7 +397,7 @@
       stepOtp.classList.remove("hidden");
       otpInput.value = "";
       otpInput.focus();
-      addLog("Returned to OTP prompt for continuous verification.");
+      addLog("Returned to OTP prompt.");
     });
   </script>
 </body>
