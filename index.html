@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Courier New", Courier, monospace;
+      font-family: "Consolas", "Courier New", monospace;
     }
     body {
       min-height: 100vh;
@@ -19,101 +19,106 @@
       justify-content: center;
       background-color: #050505;
       background-image:
-        linear-gradient(rgba(0, 255, 65, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 65, 0.04) 1px, transparent 1px);
+        linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
       background-size: 24px 24px;
       padding: 16px;
-      color: #00ff41;
+      color: #4dff79;
     }
     .terminal {
       width: 100%;
-      max-width: 520px;
-      background: #0a0c0a;
-      border: 1px solid #00ff41;
-      box-shadow: 0 0 24px rgba(0, 255, 65, 0.2), inset 0 0 12px rgba(0, 255, 65, 0.05);
+      max-width: 540px;
+      background: #0a0d0a;
+      border: 1.5px solid #00ff41;
+      box-shadow: 0 0 28px rgba(0, 255, 65, 0.22), inset 0 0 12px rgba(0, 255, 65, 0.06);
       border-radius: 6px;
       overflow: hidden;
     }
     .topbar {
-      background: #0f1a0f;
-      border-bottom: 1px solid #00ff41;
-      padding: 8px 14px;
+      background: #0f1d10;
+      border-bottom: 1.5px solid #00ff41;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      color: #00ff41;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4dff79;
     }
     .dots span {
       display: inline-block;
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      margin-right: 5px;
-      border: 1px solid #00ff41;
+      margin-right: 6px;
+      border: 1.5px solid #00ff41;
     }
     .content {
-      padding: 20px 22px 24px;
+      padding: 24px 24px 26px;
     }
     .banner {
-      border-bottom: 1px dashed #1f5c2e;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      font-size: 12px;
-      line-height: 1.5;
-      color: #4ade80;
+      border-bottom: 1px dashed #22c55e;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #86efac;
     }
     .banner .title {
-      font-size: 16px;
-      font-weight: bold;
+      font-size: 18px;
+      font-weight: 700;
       color: #00ff41;
       letter-spacing: 1px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .sys-info {
-      font-size: 11px;
-      color: #16a34a;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #4ade80;
     }
     label {
       display: block;
-      font-size: 12px;
-      margin-bottom: 6px;
-      color: #00ff41;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #4dff79;
     }
     input[type="email"],
     input[type="text"] {
       width: 100%;
-      padding: 11px 12px;
+      padding: 13px 14px;
       background: #020402;
-      border: 1px solid #15803d;
-      color: #00ff41;
+      border: 1.5px solid #22c55e;
+      color: #86efac;
       border-radius: 4px;
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 600;
       outline: none;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     input:focus {
       border-color: #00ff41;
-      box-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
+      box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+      color: #ffffff;
     }
     input::placeholder {
-      color: #1f5c2e;
+      color: #2f6f44;
     }
     .otp-input {
       text-align: center;
       letter-spacing: 6px;
-      font-size: 20px;
-      font-weight: bold;
+      font-size: 22px;
+      font-weight: 700;
     }
     button {
       width: 100%;
-      padding: 11px;
-      border: 1px solid #00ff41;
+      padding: 13px;
+      border: 1.5px solid #00ff41;
       border-radius: 4px;
       background: #00ff41;
       color: #050505;
-      font-size: 13px;
-      font-weight: bold;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -121,47 +126,48 @@
     button:hover {
       background: #050505;
       color: #00ff41;
-      box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+      box-shadow: 0 0 12px rgba(0, 255, 65, 0.45);
     }
     button:disabled {
-      opacity: 0.5;
+      opacity: 0.55;
       cursor: not-allowed;
     }
-    .btn-sub {
+    .btn-ghost {
+      margin-top: 12px;
       background: transparent;
-      color: #00ff41;
-      border: 1px solid #166534;
-      margin-top: 8px;
-    }
-    .btn-sub:hover {
-      border-color: #00ff41;
+      color: #4dff79;
+      border: 1px solid #22c55e;
+      font-size: 12.5px;
+      padding: 10px;
     }
     .log-box {
-      margin-top: 16px;
+      margin-top: 18px;
       background: #020402;
-      border: 1px solid #14532d;
+      border: 1px solid #22c55e;
       border-radius: 4px;
-      padding: 10px;
-      font-size: 11px;
-      line-height: 1.5;
-      max-height: 130px;
+      padding: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      max-height: 150px;
       overflow-y: auto;
-      color: #22c55e;
+      color: #4ade80;
     }
-    .log-err { color: #f87171; }
-    .log-ok { color: #00ff41; font-weight: bold; }
+    .log-err { color: #ff6b6b; }
+    .log-ok { color: #00ff41; font-weight: 700; }
     .meta {
       text-align: center;
-      font-size: 12px;
-      color: #4ade80;
-      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #86efac;
+      margin-top: 14px;
     }
     .link-btn {
       background: none;
       border: none;
       color: #00ff41;
-      font-size: 12px;
-      font-weight: bold;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       width: auto;
       padding: 0;
@@ -170,14 +176,16 @@
     .link-btn:hover {
       background: none;
       box-shadow: none;
+      color: #ffffff;
     }
     .hidden { display: none; }
     .cursor {
       display: inline-block;
-      width: 8px;
-      height: 13px;
+      width: 9px;
+      height: 15px;
       background: #00ff41;
       vertical-align: middle;
+      margin-left: 4px;
       animation: blink 1s step-end infinite;
     }
     @keyframes blink {
@@ -198,7 +206,7 @@
         <div class="sys-info">
           &gt; PROTOCOL: EMAILJS_API_V4 // TLS 1.3<br />
           &gt; TOKEN_LENGTH: 8_DIGITS // TTL: 600s (10 MIN)<br />
-          &gt; STATUS: READY_FOR_DISPATCH
+          &gt; VERIFY_MODE: UNLIMITED_RETRY
         </div>
       </div>
 
@@ -209,29 +217,28 @@
       </div>
 
       <div id="step-otp" class="hidden">
-        <p style="font-size: 12px; margin-bottom: 12px;">
-          &gt; PACKET DISPATCHED TO: <strong id="display-email"></strong>
+        <p style="font-size: 13.5px; font-weight: 600; color: #86efac; margin-bottom: 14px;">
+          &gt; PACKET DISPATCHED TO: <strong id="display-email" style="color: #ffffff;"></strong>
         </p>
         <label for="otp">&gt; INPUT 8-DIGIT AUTH_TOKEN:</label>
         <input type="text" id="otp" class="otp-input" maxlength="8" inputmode="numeric" placeholder="00000000" />
         <button id="btn-verify">[ VERIFY_TOKEN ]</button>
-        <button id="btn-back" class="btn-sub">[ ABORT / CHANGE_EMAIL ]</button>
         <div class="meta">
           <span id="countdown-text">&gt; RESEND_COOLDOWN: <strong id="timer">60</strong>s</span>
           <button id="btn-resend" class="link-btn hidden">[ RETRY_DISPATCH ]</button>
         </div>
       </div>
 
-      <div id="step-done" class="hidden" style="text-align: center; padding: 10px 0;">
-        <p style="font-size: 15px; font-weight: bold; margin-bottom: 8px;">[ ACCESS GRANTED ]</p>
-        <p style="font-size: 12px; color: #4ade80; margin-bottom: 16px;">
-          &gt; IDENTITY VERIFIED: <strong id="verified-email"></strong>
+      <div id="step-done" class="hidden" style="text-align: center; padding: 14px 0;">
+        <p style="font-size: 18px; font-weight: 700; color: #00ff41; margin-bottom: 8px;">[ ACCESS GRANTED ]</p>
+        <p style="font-size: 14px; font-weight: 600; color: #86efac;">
+          &gt; IDENTITY VERIFIED: <strong id="verified-email" style="color: #ffffff;"></strong>
         </p>
-        <button id="btn-restart" class="btn-sub">[ NEW_SESSION ]</button>
+        <button id="btn-reverify" class="btn-ghost">[ VERIFY_AGAIN_SAME_SESSION ]</button>
       </div>
 
       <div id="log-box" class="log-box">
-        <div>[SYSTEM] Initialized EmailJS module. Waiting for input...</div>
+        <div>[SYSTEM] Initialized EmailJS module. Unlimited verify retry enabled.</div>
       </div>
     </div>
   </div>
@@ -243,6 +250,7 @@
 
     const OTP_TTL_MS = 10 * 60 * 1000;
     const RESEND_SECONDS = 60;
+    const KEEP_OTP_AFTER_VERIFY = false; // Đổi thành true nếu muốn giữ nguyên mã để bấm verify lại nhiều lần
 
     emailjs.init({ publicKey: PUBLIC_KEY });
 
@@ -250,6 +258,7 @@
     let currentOtp = null;
     let expiresAt = 0;
     let timerId = null;
+    let verifyCount = 0;
 
     const stepEmail = document.getElementById("step-email");
     const stepOtp = document.getElementById("step-otp");
@@ -261,14 +270,13 @@
     const logBox = document.getElementById("log-box");
     const btnSend = document.getElementById("btn-send");
     const btnVerify = document.getElementById("btn-verify");
-    const btnBack = document.getElementById("btn-back");
     const btnResend = document.getElementById("btn-resend");
-    const btnRestart = document.getElementById("btn-restart");
+    const btnReverify = document.getElementById("btn-reverify");
     const countdownText = document.getElementById("countdown-text");
     const timerEl = document.getElementById("timer");
 
     function addLog(text, type = "") {
-      const time = new Date().toLocaleTimeString("vi-VN");
+      const time = new Date().toLocaleTimeString("en-GB");
       const line = document.createElement("div");
       if (type === "err") line.className = "log-err";
       if (type === "ok") line.className = "log-ok";
@@ -307,13 +315,14 @@
     async function sendOtpCode(email) {
       currentOtp = generateOtp8();
       expiresAt = Date.now() + OTP_TTL_MS;
+      verifyCount = 0;
 
       addLog(`Generating 8-digit token for ${email}...`);
       const res = await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
         to_email: email,
         otp_code: currentOtp,
       });
-      addLog(`DISPATCH OK (status ${res.status}: ${res.text}). Check Inbox & Spam!`, "ok");
+      addLog(`DISPATCH OK (status ${res.status}: ${res.text}). Check Inbox & Spam.`, "ok");
     }
 
     btnSend.addEventListener("click", async () => {
@@ -358,40 +367,40 @@
     });
 
     btnVerify.addEventListener("click", () => {
+      verifyCount += 1;
       const code = otpInput.value.trim();
+
       if (!/^\d{8}$/.test(code)) {
-        addLog("ERROR: Token must be exactly 8 digits.", "err");
+        addLog(`VERIFY #${verifyCount} ERROR: Must be 8 digits. Retry allowed.`, "err");
+        otpInput.focus();
         return;
       }
       if (!currentOtp || Date.now() > expiresAt) {
-        addLog("ERROR: Token expired (10 min limit).", "err");
+        addLog(`VERIFY #${verifyCount} ERROR: Token expired. Retry allowed.`, "err");
         return;
       }
       if (code !== currentOtp) {
-        addLog("ACCESS DENIED: Token mismatch.", "err");
+        addLog(`VERIFY #${verifyCount} DENIED: Mismatch. Retry allowed.`, "err");
+        otpInput.select();
         return;
       }
 
       clearInterval(timerId);
-      currentOtp = null;
-      addLog("TOKEN VERIFIED. ACCESS GRANTED.", "ok");
+      if (!KEEP_OTP_AFTER_VERIFY) {
+        currentOtp = null;
+      }
+      addLog(`VERIFY #${verifyCount} OK: ACCESS GRANTED.`, "ok");
       verifiedEmail.textContent = currentEmail;
       stepOtp.classList.add("hidden");
       stepDone.classList.remove("hidden");
     });
 
-    btnBack.addEventListener("click", () => {
-      clearInterval(timerId);
-      addLog("Session aborted. Switched back to email input.");
-      stepOtp.classList.add("hidden");
-      stepEmail.classList.remove("hidden");
-    });
-
-    btnRestart.addEventListener("click", () => {
-      emailInput.value = "";
-      addLog("Starting new session...");
+    btnReverify.addEventListener("click", () => {
       stepDone.classList.add("hidden");
-      stepEmail.classList.remove("hidden");
+      stepOtp.classList.remove("hidden");
+      otpInput.value = "";
+      otpInput.focus();
+      addLog("Returned to OTP prompt for continuous verification.");
     });
   </script>
 </body>
