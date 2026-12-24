@@ -3,149 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xác minh địa chỉ Email</title>
+  <title>[AUTH_GATEWAY] :: OTP Verification Terminal</title>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Courier New", Courier, monospace;
+    }
     body {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f4f5f7;
+      background-color: #050505;
+      background-image:
+        linear-gradient(rgba(0, 255, 65, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 65, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
       padding: 16px;
-      color: #333333;
+      color: #00ff41;
     }
-    .card {
+    .terminal {
       width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 28px 24px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      max-width: 520px;
+      background: #0a0c0a;
+      border: 1px solid #00ff41;
+      box-shadow: 0 0 24px rgba(0, 255, 65, 0.2), inset 0 0 12px rgba(0, 255, 65, 0.05);
+      border-radius: 6px;
+      overflow: hidden;
     }
-    .header {
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid #e5e5e5;
-      text-align: center;
-      background: #ffffff;
+    .topbar {
+      background: #0f1a0f;
+      border-bottom: 1px solid #00ff41;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #00ff41;
     }
-    .header img {
-      height: 56px;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      margin-bottom: 10px;
-      filter: brightness(1.06) contrast(1.08);
+    .dots span {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+      border: 1px solid #00ff41;
     }
-    .header h1 { font-size: 18px; color: #111111; margin-bottom: 4px; }
-    .header p { font-size: 13px; color: #888888; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #333333; }
-    input[type="email"], input[type="text"] {
+    .content {
+      padding: 20px 22px 24px;
+    }
+    .banner {
+      border-bottom: 1px dashed #1f5c2e;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #4ade80;
+    }
+    .banner .title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #00ff41;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .sys-info {
+      font-size: 11px;
+      color: #16a34a;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: #00ff41;
+    }
+    input[type="email"],
+    input[type="text"] {
       width: 100%;
       padding: 11px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
+      background: #020402;
+      border: 1px solid #15803d;
+      color: #00ff41;
+      border-radius: 4px;
       font-size: 14px;
       outline: none;
       margin-bottom: 14px;
     }
-    input:focus { border-color: #111111; }
+    input:focus {
+      border-color: #00ff41;
+      box-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
+    }
+    input::placeholder {
+      color: #1f5c2e;
+    }
     .otp-input {
       text-align: center;
-      letter-spacing: 5px;
-      font-size: 18px;
+      letter-spacing: 6px;
+      font-size: 20px;
       font-weight: bold;
-      color: #111111;
     }
     button {
       width: 100%;
       padding: 11px;
-      border: none;
-      border-radius: 8px;
-      background: #dc2626;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
+      border: 1px solid #00ff41;
+      border-radius: 4px;
+      background: #00ff41;
+      color: #050505;
+      font-size: 13px;
+      font-weight: bold;
       cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
-    button:hover { background: #b91c1c; }
-    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    button:hover {
+      background: #050505;
+      color: #00ff41;
+      box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
     .btn-sub {
-      background: #f3f4f6;
-      color: #333333;
+      background: transparent;
+      color: #00ff41;
+      border: 1px solid #166534;
       margin-top: 8px;
     }
-    .btn-sub:hover { background: #e5e7eb; }
-    .msg {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      display: none;
+    .btn-sub:hover {
+      border-color: #00ff41;
     }
-    .msg.info { background: #eff6ff; color: #1d4ed8; display: block; }
-    .msg.success { background: #ecfdf5; color: #047857; display: block; }
-    .msg.error { background: #fef2f2; color: #b91c1c; display: block; }
+    .log-box {
+      margin-top: 16px;
+      background: #020402;
+      border: 1px solid #14532d;
+      border-radius: 4px;
+      padding: 10px;
+      font-size: 11px;
+      line-height: 1.5;
+      max-height: 130px;
+      overflow-y: auto;
+      color: #22c55e;
+    }
+    .log-err { color: #f87171; }
+    .log-ok { color: #00ff41; font-weight: bold; }
     .meta {
       text-align: center;
       font-size: 12px;
-      color: #888888;
+      color: #4ade80;
       margin-top: 12px;
     }
     .link-btn {
       background: none;
       border: none;
-      color: #111111;
-      font-size: 13px;
-      font-weight: 600;
+      color: #00ff41;
+      font-size: 12px;
+      font-weight: bold;
       cursor: pointer;
       width: auto;
       padding: 0;
       text-decoration: underline;
     }
-    .link-btn:hover { background: none; color: #dc2626; }
+    .link-btn:hover {
+      background: none;
+      box-shadow: none;
+    }
     .hidden { display: none; }
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 13px;
+      background: #00ff41;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="header">
-      <img src="https://i.ibb.co/HTmTbRq0/Screenshot-2026-12-24-122053.png" alt="Logo" />
-      <h1>Xác minh địa chỉ Email</h1>
-      <p>Mã xác thực 8 chữ số có hiệu lực trong 10 phút</p>
+  <div class="terminal">
+    <div class="topbar">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div>root@auth-node:~# ./otp_verify.sh</div>
     </div>
 
-    <div id="step-email">
-      <label for="email">Địa chỉ Email</label>
-      <input type="email" id="email" placeholder="name@example.com" autocomplete="email" />
-      <button id="btn-send">Gửi mã xác thực</button>
-    </div>
+    <div class="content">
+      <div class="banner">
+        <div class="title">[ SECURE OTP GATEWAY v2.6 ]<span class="cursor"></span></div>
+        <div class="sys-info">
+          &gt; PROTOCOL: EMAILJS_API_V4 // TLS 1.3<br />
+          &gt; TOKEN_LENGTH: 8_DIGITS // TTL: 600s (10 MIN)<br />
+          &gt; STATUS: READY_FOR_DISPATCH
+        </div>
+      </div>
 
-    <div id="step-otp" class="hidden">
-      <p style="font-size: 13px; color: #555555; margin-bottom: 12px;">
-        Đã gửi mã tới <strong id="display-email"></strong>.
-      </p>
-      <label for="otp">Nhập mã xác thực (8 số)</label>
-      <input type="text" id="otp" class="otp-input" maxlength="8" inputmode="numeric" placeholder="00000000" />
-      <button id="btn-verify">Xác nhận</button>
-      <button id="btn-back" class="btn-sub">Đổi email khác</button>
-      <div class="meta">
-        <span id="countdown-text">Gửi lại sau <strong id="timer">60</strong>s</span>
-        <button id="btn-resend" class="link-btn hidden">Gửi lại mã</button>
+      <div id="step-email">
+        <label for="email">&gt; ENTER TARGET_EMAIL:</label>
+        <input type="email" id="email" placeholder="user@domain.com" autocomplete="email" />
+        <button id="btn-send">[ EXECUTE: SEND_OTP ]</button>
+      </div>
+
+      <div id="step-otp" class="hidden">
+        <p style="font-size: 12px; margin-bottom: 12px;">
+          &gt; PACKET DISPATCHED TO: <strong id="display-email"></strong>
+        </p>
+        <label for="otp">&gt; INPUT 8-DIGIT AUTH_TOKEN:</label>
+        <input type="text" id="otp" class="otp-input" maxlength="8" inputmode="numeric" placeholder="00000000" />
+        <button id="btn-verify">[ VERIFY_TOKEN ]</button>
+        <button id="btn-back" class="btn-sub">[ ABORT / CHANGE_EMAIL ]</button>
+        <div class="meta">
+          <span id="countdown-text">&gt; RESEND_COOLDOWN: <strong id="timer">60</strong>s</span>
+          <button id="btn-resend" class="link-btn hidden">[ RETRY_DISPATCH ]</button>
+        </div>
+      </div>
+
+      <div id="step-done" class="hidden" style="text-align: center; padding: 10px 0;">
+        <p style="font-size: 15px; font-weight: bold; margin-bottom: 8px;">[ ACCESS GRANTED ]</p>
+        <p style="font-size: 12px; color: #4ade80; margin-bottom: 16px;">
+          &gt; IDENTITY VERIFIED: <strong id="verified-email"></strong>
+        </p>
+        <button id="btn-restart" class="btn-sub">[ NEW_SESSION ]</button>
+      </div>
+
+      <div id="log-box" class="log-box">
+        <div>[SYSTEM] Initialized EmailJS module. Waiting for input...</div>
       </div>
     </div>
-
-    <div id="step-done" class="hidden" style="text-align: center;">
-      <p style="font-size: 15px; font-weight: bold; color: #047857; margin-bottom: 6px;">Xác minh thành công</p>
-      <p style="font-size: 13px; color: #555555; margin-bottom: 16px;">
-        Email <strong id="verified-email"></strong> đã được xác nhận.
-      </p>
-      <button id="btn-restart" class="btn-sub">Xác minh email khác</button>
-    </div>
-
-    <div id="status-msg" class="msg"></div>
   </div>
 
   <script>
@@ -170,7 +258,7 @@
     const otpInput = document.getElementById("otp");
     const displayEmail = document.getElementById("display-email");
     const verifiedEmail = document.getElementById("verified-email");
-    const statusMsg = document.getElementById("status-msg");
+    const logBox = document.getElementById("log-box");
     const btnSend = document.getElementById("btn-send");
     const btnVerify = document.getElementById("btn-verify");
     const btnBack = document.getElementById("btn-back");
@@ -179,14 +267,14 @@
     const countdownText = document.getElementById("countdown-text");
     const timerEl = document.getElementById("timer");
 
-    function showMsg(text, type = "info") {
-      statusMsg.textContent = text;
-      statusMsg.className = `msg ${type}`;
-    }
-
-    function clearMsg() {
-      statusMsg.textContent = "";
-      statusMsg.className = "msg";
+    function addLog(text, type = "") {
+      const time = new Date().toLocaleTimeString("vi-VN");
+      const line = document.createElement("div");
+      if (type === "err") line.className = "log-err";
+      if (type === "ok") line.className = "log-ok";
+      line.textContent = `[${time}] ${text}`;
+      logBox.appendChild(line);
+      logBox.scrollTop = logBox.scrollHeight;
     }
 
     function isValidEmail(email) {
@@ -211,6 +299,7 @@
           clearInterval(timerId);
           countdownText.classList.add("hidden");
           btnResend.classList.remove("hidden");
+          addLog("Cooldown finished. Ready to resend.");
         }
       }, 1000);
     }
@@ -219,24 +308,24 @@
       currentOtp = generateOtp8();
       expiresAt = Date.now() + OTP_TTL_MS;
 
-      await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+      addLog(`Generating 8-digit token for ${email}...`);
+      const res = await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
         to_email: email,
         otp_code: currentOtp,
       });
-      showMsg("Đã gửi mã xác thực. Kiểm tra cả hộp thư Spam.", "success");
+      addLog(`DISPATCH OK (status ${res.status}: ${res.text}). Check Inbox & Spam!`, "ok");
     }
 
     btnSend.addEventListener("click", async () => {
       const email = emailInput.value.trim();
       if (!isValidEmail(email)) {
-        showMsg("Email không hợp lệ.", "error");
+        addLog("ERROR: Invalid email format.", "err");
         return;
       }
 
       currentEmail = email;
       btnSend.disabled = true;
-      btnSend.textContent = "Đang gửi...";
-      clearMsg();
+      btnSend.textContent = "[ SENDING... ]";
 
       try {
         await sendOtpCode(currentEmail);
@@ -247,10 +336,12 @@
         otpInput.focus();
         startCountdown();
       } catch (err) {
-        showMsg("Gửi thất bại: " + (err?.text || err?.message || "Kiểm tra EmailJS"), "error");
+        const msg = err?.text || err?.message || JSON.stringify(err);
+        addLog(`SEND FAILED: ${msg}`, "err");
+        console.error("EmailJS Error:", err);
       } finally {
         btnSend.disabled = false;
-        btnSend.textContent = "Gửi mã xác thực";
+        btnSend.textContent = "[ EXECUTE: SEND_OTP ]";
       }
     });
 
@@ -260,7 +351,8 @@
         await sendOtpCode(currentEmail);
         startCountdown();
       } catch (err) {
-        showMsg("Không thể gửi lại mã.", "error");
+        const msg = err?.text || err?.message || "Unknown error";
+        addLog(`RESEND FAILED: ${msg}`, "err");
         btnResend.classList.remove("hidden");
       }
     });
@@ -268,21 +360,21 @@
     btnVerify.addEventListener("click", () => {
       const code = otpInput.value.trim();
       if (!/^\d{8}$/.test(code)) {
-        showMsg("Vui lòng nhập đủ 8 chữ số.", "error");
+        addLog("ERROR: Token must be exactly 8 digits.", "err");
         return;
       }
       if (!currentOtp || Date.now() > expiresAt) {
-        showMsg("Mã đã hết hạn.", "error");
+        addLog("ERROR: Token expired (10 min limit).", "err");
         return;
       }
       if (code !== currentOtp) {
-        showMsg("Mã xác thực không đúng.", "error");
+        addLog("ACCESS DENIED: Token mismatch.", "err");
         return;
       }
 
       clearInterval(timerId);
       currentOtp = null;
-      clearMsg();
+      addLog("TOKEN VERIFIED. ACCESS GRANTED.", "ok");
       verifiedEmail.textContent = currentEmail;
       stepOtp.classList.add("hidden");
       stepDone.classList.remove("hidden");
@@ -290,14 +382,14 @@
 
     btnBack.addEventListener("click", () => {
       clearInterval(timerId);
-      clearMsg();
+      addLog("Session aborted. Switched back to email input.");
       stepOtp.classList.add("hidden");
       stepEmail.classList.remove("hidden");
     });
 
     btnRestart.addEventListener("click", () => {
-      clearMsg();
       emailInput.value = "";
+      addLog("Starting new session...");
       stepDone.classList.add("hidden");
       stepEmail.classList.remove("hidden");
     });
