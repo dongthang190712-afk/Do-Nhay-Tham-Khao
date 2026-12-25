@@ -66,16 +66,6 @@
       border: 1.5px solid #00ff41;
       background-color: #050505;
     }
-    .btn-stealth {
-      background-color: #050505;
-      color: #00ff41;
-      border: 1px solid #00ff41;
-      border-radius: 4px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
     .content {
       padding: 22px;
       background-color: #0a0d0a;
@@ -202,6 +192,8 @@
       align-items: center;
       margin-top: 10px;
       font-size: 13px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .link-btn {
       background: transparent;
@@ -212,12 +204,26 @@
       cursor: pointer;
       padding: 0;
     }
-    .status-bar {
+    .memory-card {
       margin-top: 12px;
+      padding: 12px;
+      border: 1px solid #00ff41;
+      border-radius: 4px;
+      background-color: #041206;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #86efac;
+    }
+    .memory-card .highlight {
+      color: #00ff41;
+      font-weight: 700;
+    }
+    .status-bar {
+      margin-top: 10px;
       padding: 10px 12px;
       border: 1px dashed #22c55e;
       border-radius: 4px;
-      background-color: #041206;
+      background-color: #020402;
       font-size: 13px;
       color: #86efac;
       display: flex;
@@ -241,30 +247,6 @@
     .log-ok { color: #00ff41; font-weight: 700; }
     .hidden { display: none; }
 
-    /* Lớp phủ ẩn toàn màn hình */
-    .stealth-overlay {
-      position: fixed;
-      inset: 0;
-      background-color: #000000;
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      color: #142818;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .stealth-overlay.active {
-      display: flex;
-    }
-    .stealth-hint {
-      font-size: 12px;
-      opacity: 0.35;
-      text-align: center;
-      padding: 16px;
-    }
-
     @media (max-width: 520px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
@@ -275,7 +257,6 @@
     <div class="topbar">
       <div class="dots"><span></span><span></span><span></span></div>
       <div>root@auth-node:~# spam_5m.sh</div>
-      <button id="btn-stealth" class="btn-stealth" type="button">Ẩn màn hình</button>
     </div>
 
     <div class="content">
@@ -283,7 +264,7 @@
         <div class="title">Gửi spam 5 phút 1 lần</div>
         <div>
           &gt; Gửi thủ công không chờ 60s • Tự động: 5 phút 1 lần<br />
-          &gt; Yêu cầu token bảo mật trước khi chạy
+          &gt; Tự lưu nhớ email &amp; mốc thời gian gửi lại
         </div>
       </div>
 
@@ -316,7 +297,7 @@
 
       <!-- MỤC 2: GỬI SPAM 5 PHÚT 1 LẦN -->
       <div id="panel-auto" class="hidden">
-        <label for="email-auto">&gt; Email nhận mail:</label>
+        <label for="email-auto">&gt; Email nhận mail (tự lưu nhớ):</label>
         <input type="email" id="email-auto" placeholder="nguoidung@domain.com" autocomplete="email" />
 
         <label for="access-token">&gt; Token chạy tool (bắt buộc):</label>
@@ -342,9 +323,22 @@
         <button id="btn-start-auto" class="action-btn" type="button">Bắt đầu gửi spam 5 phút 1 lần</button>
         <button id="btn-stop-auto" class="action-btn btn-stop hidden" type="button">Dừng chạy</button>
 
+        <div class="row-actions">
+          <span id="saved-email-note" style="color:#86efac;">Chưa lưu email nào</span>
+          <button id="btn-clear-saved" class="link-btn" type="button">Xóa mail đã lưu</button>
+        </div>
+
+        <!-- HIỆN KHI NHẬP EMAIL + TOKEN ĐÚNG HOẶC ĐANG CHẠY -->
+        <div id="memory-card" class="memory-card hidden">
+          <div>&gt; Email đã lưu nhớ: <span id="mem-email" class="highlight">--</span></div>
+          <div>&gt; Đang gửi lại sau: <span id="mem-countdown" class="highlight">05:00</span></div>
+          <div>&gt; Lần gửi gần nhất: <span id="mem-last" class="highlight">--</span></div>
+          <div>&gt; Lần gửi kế tiếp: <span id="mem-next" class="highlight">--</span></div>
+        </div>
+
         <div class="status-bar">
           <span>Trạng thái: <strong id="auto-status">Đang dừng</strong></span>
-          <span>Lần kế tiếp: <strong id="auto-countdown">05:00</strong></span>
+          <span>Đếm ngược: <strong id="auto-countdown">05:00</strong></span>
           <span>Đã gửi: <strong id="auto-count">0</strong></span>
         </div>
       </div>
@@ -355,11 +349,6 @@
     </div>
   </div>
 
-  <!-- MÀN HÌNH ĐEN ẨN TOÀN BỘ -->
-  <div id="stealth-overlay" class="stealth-overlay" title="Nhấn đúp hoặc nhấn Esc để mở lại">
-    <div class="stealth-hint">Màn hình đang ẩn • Nhấn đúp hoặc Esc để mở lại</div>
-  </div>
-
   <script>
     const REQUIRED_TOKEN = "like36";
     const DEFAULT_PUBLIC_KEY = "QPNqDiulFAr2XVW2Q";
@@ -367,6 +356,7 @@
     const DEFAULT_TEMPLATE_ID = "template_vx4assr";
     const AUTO_INTERVAL_MS = 5 * 60 * 1000;
     const OTP_TTL_MS = 10 * 60 * 1000;
+    const STORAGE_KEY = "otp_spam_5m_memory_v1";
 
     emailjs.init({ publicKey: DEFAULT_PUBLIC_KEY });
 
@@ -378,11 +368,9 @@
     let autoTimer = null;
     let countdownTimer = null;
     let nextRunAt = 0;
+    let lastRunAt = 0;
     let autoSentCount = 0;
     let isAutoSending = false;
-
-    const btnStealth = document.getElementById("btn-stealth");
-    const stealthOverlay = document.getElementById("stealth-overlay");
 
     const tabManual = document.getElementById("tab-manual");
     const tabAuto = document.getElementById("tab-auto");
@@ -407,6 +395,15 @@
     const templateIdInput = document.getElementById("template-id");
     const btnStartAuto = document.getElementById("btn-start-auto");
     const btnStopAuto = document.getElementById("btn-stop-auto");
+    const savedEmailNote = document.getElementById("saved-email-note");
+    const btnClearSaved = document.getElementById("btn-clear-saved");
+
+    const memoryCard = document.getElementById("memory-card");
+    const memEmail = document.getElementById("mem-email");
+    const memCountdown = document.getElementById("mem-countdown");
+    const memLast = document.getElementById("mem-last");
+    const memNext = document.getElementById("mem-next");
+
     const autoStatus = document.getElementById("auto-status");
     const autoCountdown = document.getElementById("auto-countdown");
     const autoCount = document.getElementById("auto-count");
@@ -428,6 +425,72 @@
 
     function generateOtp8() {
       return String(Math.floor(10000000 + Math.random() * 90000000));
+    }
+
+    function formatClock(ts) {
+      if (!ts) return "--";
+      return new Date(ts).toLocaleTimeString("vi-VN");
+    }
+
+    function formatMmSs(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function saveMemory() {
+      try {
+        const data = {
+          email: emailAuto.value.trim(),
+          lastRunAt,
+          nextRunAt,
+          autoSentCount,
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        updateSavedNote();
+      } catch (_) {}
+    }
+
+    function updateSavedNote() {
+      const saved = emailAuto.value.trim();
+      savedEmailNote.textContent = saved ? `Đã lưu nhớ: ${saved}` : "Chưa lưu email nào";
+    }
+
+    function syncMemoryCard() {
+      const email = emailAuto.value.trim();
+      const tokenOk = accessTokenInput.value.trim() === REQUIRED_TOKEN;
+      const shouldShow = Boolean(autoTimer) || (tokenOk && isValidEmail(email));
+
+      memoryCard.classList.toggle("hidden", !shouldShow);
+      if (!shouldShow) return;
+
+      memEmail.textContent = email || "--";
+      memLast.textContent = formatClock(lastRunAt);
+      memNext.textContent = nextRunAt ? formatClock(nextRunAt) : "--";
+      const cd = nextRunAt ? formatMmSs(nextRunAt - Date.now()) : "05:00";
+      memCountdown.textContent = cd;
+      autoCountdown.textContent = cd;
+    }
+
+    function loadMemory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.email) {
+          emailAuto.value = data.email;
+          if (!emailManual.value) emailManual.value = data.email;
+        }
+        if (data.lastRunAt) lastRunAt = Number(data.lastRunAt) || 0;
+        if (data.nextRunAt) nextRunAt = Number(data.nextRunAt) || 0;
+        if (data.autoSentCount) {
+          autoSentCount = Number(data.autoSentCount) || 0;
+          autoCount.textContent = String(autoSentCount);
+        }
+        updateSavedNote();
+        syncMemoryCard();
+      } catch (_) {}
     }
 
     function ensureEmailJsKey(publicKey) {
@@ -453,24 +516,30 @@
       );
     }
 
-    // Ẩn / hiện toàn màn hình
-    function setStealth(hidden) {
-      stealthOverlay.classList.toggle("active", hidden);
-    }
-    btnStealth.addEventListener("click", () => setStealth(true));
-    stealthOverlay.addEventListener("dblclick", () => setStealth(false));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setStealth(false);
-    });
-
-    // Ẩn / hiện token
     btnToggleToken.addEventListener("click", () => {
       const isPass = accessTokenInput.type === "password";
       accessTokenInput.type = isPass ? "text" : "password";
       btnToggleToken.textContent = isPass ? "Ẩn" : "Hiện";
     });
 
-    // Chuyển tab
+    emailAuto.addEventListener("input", () => {
+      saveMemory();
+      syncMemoryCard();
+    });
+    accessTokenInput.addEventListener("input", syncMemoryCard);
+
+    btnClearSaved.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      emailAuto.value = "";
+      lastRunAt = 0;
+      nextRunAt = 0;
+      autoSentCount = 0;
+      autoCount.textContent = "0";
+      updateSavedNote();
+      syncMemoryCard();
+      addLog("Đã xóa email và mốc thời gian đã lưu nhớ.");
+    });
+
     tabManual.addEventListener("click", () => {
       tabManual.classList.add("active");
       tabAuto.classList.remove("active");
@@ -485,10 +554,11 @@
       panelManual.classList.add("hidden");
       if (!emailAuto.value.trim() && emailManual.value.trim()) {
         emailAuto.value = emailManual.value.trim();
+        saveMemory();
       }
+      syncMemoryCard();
     });
 
-    // Gửi thủ công
     async function handleManualSend(btn, labelSending, labelIdle, switchToOtp) {
       const email = (switchToOtp ? emailManual.value : currentEmail).trim();
       if (!isValidEmail(email)) {
@@ -496,6 +566,10 @@
         return;
       }
       currentEmail = email;
+      if (!emailAuto.value.trim()) {
+        emailAuto.value = email;
+        saveMemory();
+      }
       btn.disabled = true;
       btn.textContent = labelSending;
       try {
@@ -553,14 +627,6 @@
       addLog(`Xác thực thành công cho ${currentEmail}.`, "ok");
     });
 
-    // Gửi spam 5 phút 1 lần
-    function formatMmSs(ms) {
-      const totalSec = Math.max(0, Math.ceil(ms / 1000));
-      const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
-      return `${m}:${s}`;
-    }
-
     async function runAutoTick() {
       if (isAutoSending) return;
       isAutoSending = true;
@@ -580,13 +646,19 @@
           storeForVerify: false,
         });
         autoSentCount += 1;
+        lastRunAt = Date.now();
+        nextRunAt = lastRunAt + AUTO_INTERVAL_MS;
         autoCount.textContent = String(autoSentCount);
-        addLog(`[5p] Gửi OK (#${autoSentCount}, mã ${res.status}).`, "ok");
+        saveMemory();
+        syncMemoryCard();
+        addLog(`[5p] Gửi OK (#${autoSentCount}, mã ${res.status}). Lần sau: ${formatClock(nextRunAt)}.`, "ok");
       } catch (err) {
+        nextRunAt = Date.now() + AUTO_INTERVAL_MS;
+        saveMemory();
+        syncMemoryCard();
         addLog(`[5p] Lỗi gửi: ${err?.text || err?.message || "Lỗi không xác định"}`, "err");
       } finally {
         isAutoSending = false;
-        nextRunAt = Date.now() + AUTO_INTERVAL_MS;
       }
     }
 
@@ -596,7 +668,6 @@
       autoTimer = null;
       countdownTimer = null;
       autoStatus.textContent = "Đang dừng";
-      autoCountdown.textContent = "05:00";
       btnStartAuto.classList.remove("hidden");
       btnStopAuto.classList.add("hidden");
       emailAuto.disabled = false;
@@ -604,6 +675,7 @@
       tokenPublic.disabled = false;
       serviceIdInput.disabled = false;
       templateIdInput.disabled = false;
+      syncMemoryCard();
     }
 
     btnStartAuto.addEventListener("click", async () => {
@@ -626,6 +698,7 @@
         return;
       }
 
+      saveMemory();
       autoStatus.textContent = "Đang chạy";
       btnStartAuto.classList.add("hidden");
       btnStopAuto.classList.remove("hidden");
@@ -634,19 +707,20 @@
       tokenPublic.disabled = true;
       serviceIdInput.disabled = true;
       templateIdInput.disabled = true;
+      syncMemoryCard();
 
       await runAutoTick();
 
       autoTimer = setInterval(runAutoTick, AUTO_INTERVAL_MS);
-      countdownTimer = setInterval(() => {
-        autoCountdown.textContent = formatMmSs(nextRunAt - Date.now());
-      }, 500);
+      countdownTimer = setInterval(syncMemoryCard, 500);
     });
 
     btnStopAuto.addEventListener("click", () => {
       stopAutoLoop();
       addLog("[5p] Đã dừng chạy.");
     });
+
+    loadMemory();
   </script>
 </body>
 </html>
